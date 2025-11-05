@@ -1,0 +1,63 @@
+<div class="row">
+  <!-- Tabla a la izquierda -->
+  <div class="col-md-8">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Channel</th>
+          <th>Seasons</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let serie of series"
+          (click)="selectSerie(serie)"
+          [class.table-active]="serie === selectedSerie"
+          style="cursor: pointer"
+        >
+          <td>{{ serie.id }}</td>
+          <td>
+            <a
+              [href]="serie.webpage"
+              target="_blank"
+              (click)="$event.stopPropagation()"
+              >{{ serie.name }}</a
+            >
+          </td>
+          <td>{{ serie.channel }}</td>
+          <td>{{ serie.seasons }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">Seasons average: {{ averageSeasons | number : '1.2-2' }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Card de detalle a la derecha -->
+  <div class="col-md-4" *ngIf="selectedSerie">
+    <div class="card shadow-sm">
+      <img
+        [src]="selectedSerie.poster"
+        alt="{{ selectedSerie.name }}"
+        class="card-img-top"
+        style="object-fit: cover; max-height: 220px; width: 100%"
+      />
+      <div class="card-body">
+        <h5 class="card-title">{{ selectedSerie.name }}</h5>
+        <p class="card-text">{{ selectedSerie.description }}</p>
+        <a
+          [href]="selectedSerie.webpage"
+          target="_blank"
+          class="card-link text-primary"
+          >{{ selectedSerie.webpage }}</a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+  
